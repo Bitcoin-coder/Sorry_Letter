@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fce4ec;
+    font-family: Georgia, serif;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #c2185b;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #79505e;
+    margin-bottom: 90px;
+}
+
+.envelope-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+#open {
+    display: none;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 190px;
+    background: #e9b6c5;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.letter {
+    position: absolute;
+    width: 270px;
+    height: 170px;
+    background: #fffaf0;
+    left: 15px;
+    bottom: 10px;
+    padding: 18px;
+    text-align: left;
+    overflow: hidden;
+    z-index: 2;
+    transition: 0.8s;
+    color: #59434b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.letter h2 {
+    color: #c2185b;
+    margin-bottom: 8px;
+}
+
+.letter p {
+    margin-bottom: 8px;
+}
+
+.ending {
+    text-align: right;
+    font-style: italic;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #d88fa6;
+    transform-origin: top;
+    transition: 0.6s;
+    z-index: 4;
+}
+
+.pocket {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid #edc4d0;
+    border-right: 150px solid #edc4d0;
+    border-top: 95px solid transparent;
+    border-bottom: 95px solid #e6adbf;
+    z-index: 3;
+}
+
+.heart {
+    position: absolute;
+    color: #c2185b;
+    font-size: 32px;
+    top: 75px;
+    left: 134px;
+    z-index: 5;
+    transition: 0.4s;
+}
+
+#open:checked + .envelope .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+#open:checked + .envelope .letter {
+    transform: translateY(-155px);
+    height: 310px;
+    overflow-y: auto;
+    transition-delay: 0.5s;
+}
+
+#open:checked + .envelope .heart {
+    opacity: 0;
+}
+
+.instruction {
+    color: #79505e;
+    margin-top: 90px;
+    font-size: 13px;
+}
+
+@media (max-width: 400px) {
+    .envelope {
+        width: 280px;
+    }
+
+    .flap {
+        border-left-width: 140px;
+        border-right-width: 140px;
+    }
+
+    .pocket {
+        border-left-width: 140px;
+        border-right-width: 140px;
+    }
+
+    .heart {
+        left: 124px;
+    }
+}
